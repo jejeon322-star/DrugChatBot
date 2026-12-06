@@ -1,0 +1,14 @@
+{
+  "backup": "C:/SSAFY/workspace-git/live-db/ChatBot_PJT/Live_backup_20261030_before_drug",
+  "products": 233,
+  "source_documents": 932,
+  "indexed_documents": 827,
+  "held_documents": 105,
+  "tests_passed": 3,
+  "real_gms_embedding_completed": true,
+  "restart_new_embeddings": 0,
+  "browser_product_list_verified": true,
+  "browser_answer_and_source_links_verified": true,
+  "missing_evidence_response_verified": true,
+  "source_copy_hashes_match": 936
+}

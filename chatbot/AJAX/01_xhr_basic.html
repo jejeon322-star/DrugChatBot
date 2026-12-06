@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>01. XMLHttpRequest 기본</title>
+</head>
+
+<body>
+    <h1>01. XMLHttpRequest 기본</h1>
+    <p>요청 주소: https://jsonplaceholder.typicode.com/posts (테스트용 JSON API)</p>
+
+    <button onclick="getPost()">GET 요청</button>
+    <pre id="result">버튼을 눌러보세요. (F12 → Console도 함께 확인)</pre>
+
+    <script>
+        const API_URL = "https://jsonplaceholder.typicode.com/posts";
+        const result = document.getElementById("result");
+
+        // =====================================================
+        // [GET] 1번 게시글 가져오기
+        // =====================================================
+        function getPost() {
+            result.textContent = "요청 중...";
+
+            // 1. 통신 객체 생성
+            const xhr = new XMLHttpRequest();
+
+            // 2. 요청 방식과 주소 설정
+            xhr.open("GET", API_URL + "/1");
+
+            // 3. 응답을 처리할 함수 등록 (상태(readyState)가 바뀔 때마다 호출됨)
+            xhr.onreadystatechange = function () {
+                console.log("readyState:", xhr.readyState);
+
+                // readyState 4 = 응답을 모두 받음 (DONE)
+                if (xhr.readyState === 4) {
+                    // status 200 = 성공
+                    if (xhr.status == 200) {
+                        const data = JSON.parse(xhr.responseText);   // JSON 문자열 → JS 객체
+                        console.log("2. 응답 도착:", data);
+                        show("GET 성공 (" + xhr.status + ")", data);
+                    } else {
+                        // status 0 = 서버에 연결조차 못함 (주소 오류, 네트워크 끊김 등)
+                        result.textContent = "오류 발생! status: " + xhr.status;
+                    }
+                }
+            };
+
+            // 4. 요청 전송 (GET은 보낼 데이터가 없으므로 비워둠)
+            xhr.send();
+            console.log("1. 요청 보냄 (응답을 기다리지 않고 다음 코드가 먼저 실행됨)");
+        }
+        function show(title, data) {
+            result.textContent = title + "\n\n" + JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+
+</html>

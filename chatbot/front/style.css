@@ -1,0 +1,115 @@
+/* =====================================================================
+   style.css — 화면 꾸미기 (제공용, 수업에서 수정하지 않아도 됩니다)
+   Step 0 ~ Step 4 모두 이 파일 하나를 사용합니다.
+
+   JS가 말풍선을 만들 때 붙이는 클래스 이름과 이 파일의 이름이 짝을 이룹니다.
+     JS: divTag.classList.add("message", "user")   →   CSS: .message { } + .user { }
+
+   [Step별로 쓰이는 클래스]
+     Step 1~  .message  .user  .bot  .loading  .error   (말풍선 종류)
+     Step 2~  .source-tag                               (말풍선 아래 출처·유사도)
+     Step 3~  .upload-panel.hidden  #upload-status.success/.error/.loading  (업로드 패널)
+     Step 4   .badge  .badge-doc  .badge-general         (문서 참고 / 일반 지식 배지)
+   ===================================================================== */
+
+/* ---------- 공통 색상 ---------- */
+/* --이름: 값  으로 색을 한곳에 정해 두고, 아래에서 var(--이름)으로 가져다 씁니다. (색을 바꾸려면 여기만 수정) */
+:root {
+    --primary: #f7a4b5;
+    --primary-dark:  #f7a4b5;
+    --primary-light: #e8f0fe;
+    --bg: #f0f2f5;
+    --bot-bg: #fff5ff;
+    --muted: #666;
+    --success: #2db73d;
+    --danger: #dc3545;
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- 전체 틀 ---------- */
+/* .app-container: 가운데 놓인 휴대폰 크기의 채팅 앱 상자 (세로로 헤더-업로드-채팅-입력 순서) */
+body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); display: flex; justify-content: center; height: 100vh; margin: 0;     
+    background-image: url("./image/chiikawa.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;}
+.app-container { width: 400px; max-width: 100%; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; height: 90vh; margin-top: 5vh; border-radius: 15px; overflow: hidden; }
+
+/* ---------- 헤더 ---------- */
+.header { background: var(--primary); color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.upload-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5); padding: 5px 10px; border-radius: 15px; cursor: pointer; font-size: 12px; font-weight: normal; }
+.upload-btn:hover { background: rgba(255, 154, 223, 0.198); }
+
+/* ---------- 업로드 패널 ---------- */
+/* .hidden 클래스가 붙으면 접히고(Step 3~), 없으면 펼쳐집니다(Step 0~2). */
+.upload-panel { background: var(--primary-light); border-bottom: 1px solid #ccc; overflow: hidden; flex-shrink: 0; transition: max-height 0.3s ease, padding 0.3s ease; }
+.upload-panel.hidden { max-height: 0; padding: 0 15px; border-bottom: none; }
+.upload-panel:not(.hidden) { max-height: 260px; padding: 15px; }
+.upload-content { text-align: center; }
+.upload-content p { margin: 5px 0; font-size: 13px; color: #333; }
+.upload-content .file-types { color: var(--muted); font-size: 11px; }
+.upload-content input[type="file"] { margin: 10px 0; font-size: 12px; max-width: 100%; }
+.upload-content button { padding: 8px 20px; font-size: 13px; }
+
+#upload-status { margin-top: 10px; font-size: 12px; }
+#upload-status.success { color: var(--success); }
+#upload-status.error { color: var(--danger); }
+#upload-status.loading { color: var(--muted); }
+.upload-content .doc-list { font-size: 11px; color: var(--muted); }
+#upload-status:empty, .doc-list:empty { display: none; }
+
+/* ---------- 채팅 영역 ---------- */
+/* .chat-window: 말풍선이 쌓이는 곳. flex: 1 → 남는 세로 공간을 모두 차지, overflow-y: auto → 넘치면 스크롤 */
+.chat-window { flex: 1; padding: 20px; overflow-y: auto; background: #fff; display: flex; flex-direction: column; gap: 10px; background-position: center }
+.input-area { padding: 15px; background:#fff2fb; display: flex; gap: 10px; flex-shrink: 0; }
+.input-area input { flex: 1; min-width: 0; padding: 10px 15px; border: 1px solid #ccc; border-radius: 20px; outline: none; font-family: inherit; font-size: 14px; }
+.input-area input:focus { border-color: var(--primary); }
+
+button { padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; font-family: inherit; }
+button:hover { background: var(--primary-dark); }
+button:disabled { background: var(--primary-dark); cursor: not-allowed; }   /* Step 1~: 답변 대기 중 잠긴 전송 버튼 */
+
+/* ---------- 채팅 말풍선 ---------- */
+/* white-space: pre-wrap → AI 답변의 줄바꿈(\n)을 그대로 보여줍니다. */
+.message { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* .user: 오른쪽 파란 말풍선(내 질문) / .bot: 왼쪽 회색 말풍선(챗봇 답변) */
+.user { align-self: flex-end; background: var(--primary); color: white; border-bottom-right-radius: 0; }
+.bot { align-self: flex-start; background: var(--bot-bg); color: black; border-bottom-left-radius: 0; }
+
+/* Step 1: 답변 대기 중 말풍선 (끝의 ... 이 움직입니다) */
+.loading { align-self: flex-start; background: var(--bot-bg); color: var(--muted); border-bottom-left-radius: 0; }
+.loading::after { content: "..."; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; animation: typing 1.2s steps(4) infinite; }
+@keyframes typing { to { width: 1.25em; } }
+
+/* Step 1: 오류 안내 말풍선 */
+.error { align-self: flex-start; background: #fdecea; color: #b3261e; border: 1px solid #f5c2c0; border-bottom-left-radius: 0; }
+
+/* Step 2~: 출처 / 유사도 태그 (말풍선 아래쪽) */
+.source-tag { font-size: 11px; color: var(--muted); margin-top: 8px; padding-top: 5px; border-top: 1px dashed #ccc; font-style: italic; text-align: right; }
+
+/* Step 4: 문서 참고 여부 배지 (말풍선 위쪽) */
+.badge { display: block; width: fit-content; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+.badge-doc { background: #dbe4f7; color: var(--primary); }
+.badge-general { background: #fff3cd; color: #8a6d00; }
+
+/* ---------- 작은 화면(휴대폰) ---------- */
+@media (max-width: 480px) {
+    .app-container { height: 100vh; margin-top: 0; border-radius: 0; }
+}
+/* 전체 페이지 배경 사진 */
+body {
+    background-image: url("./image/chiikawa2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* 의약품 선택 및 원문 링크 — 기존 배경 설정은 유지합니다. */
+.drug-selector { padding: 12px 15px; background: #ffedf8; border-bottom: 1px solid #d7e3f0; flex-shrink: 0; }
+.drug-selector label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold; }
+.drug-selector select { width: 100%; padding: 9px; border: 1px solid #b9cce0; border-radius: 8px; background: white; font-family: inherit; }
+.drug-selector small, #drug-status { display: block; margin: 6px 0 0; font-size: 11px; color: #555; }
+.source-link { display: block; margin-top: 6px; font-size: 12px; overflow-wrap: anywhere; }
+.service-note { margin: 0; padding: 8px 15px; background: #f8fafc; color: #555; font-size: 11px; }
+.chat-window { min-height: 0; background-image:url(./image/chiikawa.jpg); background-size: cover;}
+[hidden] { display: none !important; }

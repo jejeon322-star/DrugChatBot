@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>03. fetch + async/await</title>
+</head>
+
+<body>
+    <h1>03. fetch + async/await</h1>
+    <p>요청 주소: https://jsonplaceholder.typicode.com/posts (테스트용 JSON API)</p>
+
+    <button onclick="getPost()">GET 요청</button>
+    <pre id="result">버튼을 눌러보세요. (F12 → Console도 함께 확인)</pre>
+
+    <script>
+        const API_URL = "https://jsonplaceholder.typicode.com/posts";
+        const result = document.getElementById("result");
+
+        // async 함수 안에서는 await로 "Promise의 결과가 나올 때까지 기다렸다가" 다음 줄을 실행합니다.
+        // → .then 체인 없이 위에서 아래로 읽히는 코드가 됩니다.
+
+        // =====================================================
+        // [GET] 1번 게시글 가져오기
+        // =====================================================
+        async function getPost() {
+            result.textContent = "요청 중...";
+
+            try {
+                const response = await fetch(API_URL + "/1");   // 1. 요청 → 응답 올 때까지 대기
+                if (!response.ok) {                              // 2. 성공 여부 확인
+                    throw new Error("오류 발생! status: " + response.status);
+                }
+                const data = await response.json();             // 3. JSON → JS 객체 변환 대기
+                console.log("응답 도착:", data);
+                show("GET 성공", data);                          // 4. 데이터 사용
+            } catch (error) {
+                // 네트워크 오류 또는 위에서 throw한 오류 (.catch 역할)
+                console.error(error);
+                result.textContent = error.message;
+            }
+        }
+
+        function show(title, data) {
+            result.textContent = title + "\n\n" + JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+
+</html>

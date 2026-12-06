@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- 자연어 질문으로 의약품 자료를 조회하는 화면입니다. -->
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>의약품 정보 챗봇</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- 화면 꾸미기는 style.css 한 파일에 모두 들어 있습니다 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- ① 헤더: 챗봇 이름 + '문서 추가' 버튼 -->
+        <header class="header">
+            <span>의약품 정보 챗봇</span>
+        </header>
+
+        <!-- ③ 채팅창: JS가 여기에 말풍선(div.message)을 하나씩 추가합니다 -->
+        <main id="chat-window" class="chat-window" aria-live="polite">
+            <div class="message bot">궁금한 약이나 증상을 편하게 물어보세요. 예를 들어 “마그밀은 무슨 약이야?”, “변비에 쓰이는 약은 뭐가 있어?”처럼 질문할 수 있어요.</div>
+        </main>
+
+        <p class="service-note">의약품 정보 조회·학습용입니다. 개인별 투약 판단을 대신하지 않습니다.</p>
+
+        <!-- ④ 입력 영역: 전송 버튼을 누르면 켜져 있는 script 파일의 sendMessage() 함수가 실행됩니다 -->
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="약 이름이나 증상을 편하게 질문하세요" maxlength="2000" aria-label="의약품 질문" autocomplete="off">
+            <button type="button" id="send-btn" onclick="sendMessage()">전송</button>
+        </div>
+    </div>
+
+    <script src="script_v4.js"></script>
+</body>
+
+</html>

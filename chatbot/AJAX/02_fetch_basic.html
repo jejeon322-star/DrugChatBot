@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>02. fetch 기본 (.then)</title>
+</head>
+
+<body>
+    <h1>02. fetch 기본 (.then)</h1>
+    <p>요청 주소: https://jsonplaceholder.typicode.com/posts (테스트용 JSON API)</p>
+
+    <button onclick="getPost()">GET 요청</button>
+    <pre id="result">버튼을 눌러보세요. (F12 → Console도 함께 확인)</pre>
+
+    <script>
+        const API_URL = "https://jsonplaceholder.typicode.com/posts";
+        const result = document.getElementById("result");
+
+        // =====================================================
+        // [GET] 1번 게시글 가져오기
+        // =====================================================
+        function getPost() {
+            result.textContent = "요청 중...";
+
+            // 1. 요청 보내기 (옵션을 안 주면 기본이 GET)
+            //    fetch는 Promise(나중에 결과를 주겠다는 약속)를 돌려줍니다.
+            fetch(API_URL + "/1")
+                .then(function (response) {
+                    // 2. 응답 도착 → 성공 여부 확인
+                    //    fetch는 404, 500이어도 catch로 가지 않으므로 response.ok를 직접 확인
+                    //    (response.ok = status가 200이면 true)
+                    if (!response.ok) {
+                        throw new Error("오류 발생! status: " + response.status);
+                    }
+                    // 3. 본문(JSON 문자열) → JS 객체로 변환 (JSON.parse 역할, 이것도 Promise)
+                    return response.json();
+                })
+                .then(function (data) {
+                    // 4. 변환된 데이터 사용
+                    console.log("2. 응답 도착:", data);
+                    show("GET 성공", data);
+                })
+                .catch(function (error) {
+                    // 네트워크 오류 또는 위에서 throw한 오류
+                    console.error(error);
+                    result.textContent = error.message;
+                });
+
+            console.log("1. 요청 보냄 (응답을 기다리지 않고 다음 코드가 먼저 실행됨)");
+        }
+
+        function show(title, data) {
+            result.textContent = title + "\n\n" + JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+
+</html>
